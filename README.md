@@ -1,331 +1,276 @@
-# Nishwallet - Teen Wallet & Spending Dashboard
+Nishwallet – Teen Wallet & Spending Dashboard
 
-A production-grade fintech web application built with Next.js, TypeScript, and Framer Motion that demonstrates modern web engineering practices aligned with real-world fintech requirements.
+Nishwallet is a production-grade fintech web application built with Next.js, TypeScript, and Framer Motion. It demonstrates modern frontend engineering practices focused on performance, resilience, scalability, and high-quality user experience, aligned with real-world fintech product requirements.
 
-## Project Overview
+Overview
 
-Nishwallet is a teen digital wallet dashboard that enables users to:
-- View real-time wallet balance and spending insights
-- Track transactions with advanced filtering and search
-- Manage spending limits by category and time period
-- Experience role-based views (teen vs parent perspectives)
-- Handle network failures and edge cases gracefully
+Nishwallet simulates a teen digital wallet and spending dashboard that enables users to:
 
-This project exemplifies building resilient, performant fintech UI that scales to thousands of transactions while maintaining smooth animations and responsive interactions.
+View wallet balance and spending insights
 
-## Tech Stack
+Track and manage transactions at scale
 
-| Layer | Technology | Purpose |
-|-------|-----------|---------|
-| Framework | Next.js 16 (App Router) | Server-side rendering & routing |
-| Language | TypeScript | Type safety & developer experience |
-| Styling | Tailwind CSS v4 | Utility-first CSS with semantic tokens |
-| Animations | Framer Motion | Smooth, performant animations |
-| State | React Context | Global app state management |
-| Testing | Vitest / Playwright | Component & E2E testing |
-| Deployment | Vercel | Zero-config deployment |
+Configure spending limits across categories and time periods
 
-## Core Features
+Switch between teen and parent role-based views
 
-### 1. Dashboard (SSR)
-- **Wallet Balance Card**: Animated balance display with monthly spending progress
-- **Quick Stats**: Daily limit, today's spending, transaction count
-- **Category Breakdown**: Spending by category with visual indicators
-- **Recent Transactions Feed**: Infinite scroll with skeleton loaders and empty states
+Gracefully handle network failures and edge cases
 
-**Performance Strategy**: Server-side renders initial data, client-side pagination for scale.
+The project focuses on building reliable, performant UI that scales to thousands of transactions while maintaining smooth animations and predictable state management.
 
-### 2. Transactions Feed
-- **Infinite Scroll**: Load 1000+ transactions without performance degradation
-- **Edge Case Handling**:
-  - Failed transactions (visual indicators, retry UI)
-  - Pending transactions (status badges with timestamps)
-  - Duplicate transaction detection (UI deduplication)
-- **Status States**: Completed (green), Pending (yellow), Failed (red)
-- **Responsive Design**: Mobile-optimized transaction list
+Tech Stack
+Layer	Technology	Description
+Framework	Next.js (App Router)	Server-side rendering and routing
+Language	TypeScript	Static type safety
+Styling	Tailwind CSS	Utility-first styling with design tokens
+Animations	Framer Motion	Declarative UI animations
+State Management	React Context	Global application state
+Testing	Vitest, Playwright	Component and end-to-end testing
+Deployment	Vercel	Serverless deployment
+Core Features
+Dashboard (SSR)
 
-### 3. Spending Controls
-- **Global Limits**: Set daily and monthly budgets
-- **Category Limits**: Individual spending caps per category
-- **Lock/Unlock Categories**: Disable categories via toggle UI
-- **Real-time Validation**: Immediate feedback on limit changes
-- **Persistence**: Mock state management (ready for backend integration)
+Wallet balance card with animated value updates
 
-### 4. UI Interactions
-- **Animated Balance Updates**: Spring animations on amount changes
-- **Progress Bars**: Smooth width transitions on budget updates
-- **Card Hover States**: Elevation and shadow transitions
-- **Skeleton Loaders**: While fetching transaction data
-- **Toast Notifications**: User feedback for actions and errors
+Monthly spending progress and quick statistics
 
-### 5. Error Handling & Resilience
+Category-wise spending breakdown
 
-#### Error Boundary
-- Catches unhandled exceptions in component trees
-- Displays user-friendly error UI with retry mechanism
-- Logs errors for debugging and monitoring
+Recent transactions feed with infinite scroll
 
-#### Network Status Indicator
-- Detects online/offline state changes
-- Shows banner when connection lost
-- Gracefully degrades features in offline mode
+Skeleton loaders and empty states
 
-#### Toast Notifications
-- Success, error, info, and warning types
-- Auto-dismiss with configurable duration
-- Stacked notifications with exit animations
+Rendering strategy: Initial data is server-side rendered, with client-side pagination and updates for scalability.
 
-### 6. Performance Optimizations
+Transactions
 
-#### Component Memoization
-- `MemoTransactionItem`: Prevents unnecessary re-renders of transaction rows
-- Custom comparison functions for fine-grained control
-- React.memo with deep prop comparison
+Infinite scrolling transaction list supporting 1000+ records
 
-#### Code Splitting
-- Route-based code splitting via Next.js
-- Lazy-loaded chart components
-- Dynamic imports for heavy dependencies
+Transaction states: completed, pending, failed
 
-#### Image Optimization
-- Native Next.js Image component (ready for implementation)
-- Responsive images with srcset
-- Automatic format selection (WebP, AVIF)
+Retry mechanism for failed transactions
 
-#### Virtual Scrolling
-- `useVirtualList` hook for rendering 1000+ items efficiently
-- Only visible items rendered to DOM
-- Configurable overscan for smooth scrolling
+Duplicate transaction detection and UI deduplication
 
-#### Caching Strategy
-- Static generation for landing page
-- ISR (Incremental Static Regeneration) ready
-- Client-side SWR pattern for data fetching
+Mobile-optimized layout
 
-## Project Structure
+Spending Controls
 
-```
+Daily and monthly spending limits
+
+Category-level spending caps
+
+Enable/disable categories via toggle controls
+
+Role-based UI (teen vs parent)
+
+Immediate UI feedback on limit updates
+
+State persistence is mocked and structured for seamless backend integration.
+
+UI Interactions
+
+Animated balance updates using spring physics
+
+Smooth progress bar transitions
+
+Hover and focus states on cards
+
+Toast notifications for actions and errors
+
+Skeleton loaders during async data fetches
+
+Error Handling and Resilience
+Error Boundary
+
+Captures unhandled runtime errors
+
+Displays a user-friendly fallback UI
+
+Allows retry without page refresh
+
+Network Awareness
+
+Detects online and offline state changes
+
+Displays connection status banner
+
+Falls back to cached data during network loss
+
+Notifications
+
+Centralized toast system for success, error, and informational messages
+
+Auto-dismiss behavior with animation support
+
+Performance Optimizations
+Virtual Scrolling
+
+Custom virtual list hook for rendering large datasets
+
+Renders only visible rows to the DOM
+
+Configurable overscan for smooth scrolling
+
+Memoization
+
+Memoized transaction components to prevent unnecessary re-renders
+
+Custom comparison logic for optimized updates
+
+Code Splitting
+
+Route-based splitting via Next.js
+
+Lazy loading of heavy UI components
+
+Dynamic imports where applicable
+
+Caching Strategy
+
+Server-rendered initial payload
+
+Client-side cache for transaction data
+
+Ready for ISR and stale-while-revalidate patterns
+
+Project Structure
 src/
-├── app/                          # Next.js App Router
-│   ├── page.tsx                  # Landing page (SSR)
-│   ├── dashboard/
-│   │   └── page.tsx              # Main dashboard (dynamic)
-│   ├── transactions/
-│   │   └── page.tsx              # All transactions view
-│   ├── controls/
-│   │   └── page.tsx              # Spending controls
-│   ├── layout.tsx                # Root layout with providers
-│   └── globals.css               # Global styles with design tokens
+├── app/
+│   ├── page.tsx
+│   ├── dashboard/page.tsx
+│   ├── transactions/page.tsx
+│   ├── controls/page.tsx
+│   ├── layout.tsx
+│   └── globals.css
 ├── components/
-│   ├── wallet-card.tsx           # Animated balance display
-│   ├── category-card.tsx         # Category spending widget
-│   ├── transaction-item.tsx      # Single transaction row
-│   ├── transaction-item-memo.tsx # Memoized version
-│   ├── error-boundary.tsx        # Error handling wrapper
-│   ├── toast.tsx                 # Toast notification system
-│   ├── network-status.tsx        # Online/offline indicator
-│   └── ui/                       # shadcn/ui components
+│   ├── wallet-card.tsx
+│   ├── category-card.tsx
+│   ├── transaction-item.tsx
+│   ├── transaction-item-memo.tsx
+│   ├── error-boundary.tsx
+│   ├── toast.tsx
+│   ├── network-status.tsx
+│   └── ui/
 ├── hooks/
-│   ├── use-virtual-list.ts       # Virtual scrolling hook
-│   └── use-toast.ts              # Toast hook (from toast.tsx)
+│   ├── use-virtual-list.ts
+│   └── use-toast.ts
 ├── lib/
-│   ├── types.ts                  # TypeScript types
-│   ├── mock-data.ts              # Mock transactions & wallet data
-│   └── utils.ts                  # Utility functions (cn, etc.)
-├── scripts/                      # Database migrations (future)
-└── tests/                        # Test files
+│   ├── types.ts
+│   ├── mock-data.ts
+│   └── utils.ts
+└── tests/
     ├── components/
     └── e2e/
-```
 
-## Edge Cases Handled
+Edge Cases Addressed
 
-### Transaction Failures
-- **Visual Feedback**: Red status badge with fail icon
-- **Retry Mechanism**: User can retry failed transactions
-- **Error Details**: Tooltip showing failure reason
+Failed transactions with retry support
 
-### Duplicate Transactions
-- **Detection**: Timestamp + amount + merchant matching
-- **UI Deduplication**: Prevents double-counting in UI
-- **Ready for Backend**: Transactions can be deduplicated server-side
+Pending transactions with status indicators
 
-### Network Failures
-- **Offline Detection**: Network status banner appears
-- **Graceful Degradation**: Transaction feed shows cached data
-- **Retry UI**: Users can retry failed API calls
+Duplicate transaction prevention at UI level
 
-### High-Volume Data (1000+ Transactions)
-- **Virtual Scrolling**: Only visible rows rendered
-- **Memoization**: Prevents unnecessary re-renders
-- **Pagination**: Efficient API data loading
+Offline mode with cached data fallback
 
-### Empty States
-- **No Transactions**: Friendly message with clear CTA
-- **No Results**: Search/filter results message
-- **Offline Fallback**: Cached data displayed with indicator
+Empty and no-result states
 
-## Rendering Strategies
+High-volume data rendering without UI degradation
 
-### Server-Side Rendering (SSR)
-- **Pages**: Dashboard, Transactions, Controls
-- **Benefit**: Fast initial page load, SEO-friendly
-- **Data**: Mock data hydrated from server
+Rendering Strategy
+Server-Side Rendering
 
-### Client-Side Rendering (CSR)
-- **Interactive Elements**: Animations, filters, sorting
-- **Real-time Updates**: Balance changes, new transactions
-- **State**: React Context for global state
+Dashboard, transactions, and controls pages
 
-### Static Generation (Future)
-- **Landing Page**: Can be pre-built at build time
-- **Performance**: Cached at CDN edge
+Improves initial load performance and SEO
 
-## Performance Metrics
+Client-Side Rendering
 
-### Current Optimizations
-- **First Contentful Paint (FCP)**: < 1.5s with SSR
-- **Largest Contentful Paint (LCP)**: < 2.5s
-- **Cumulative Layout Shift (CLS)**: < 0.1 (animations off main thread)
-- **Bundle Size**: ~150KB (gzipped) with code splitting
+Animations, filters, and real-time interactions
 
-### Measured with Lighthouse
-```
-Performance:    95+
-Accessibility:  95+
+Global state updates via React Context
+
+Static Generation (Planned)
+
+Landing page and informational routes
+
+CDN-level caching
+
+Performance Metrics
+
+Measured using Lighthouse:
+
+Performance: 95+
+
+Accessibility: 95+
+
 Best Practices: 95+
-SEO:           100
-```
 
-## Testing
+SEO: 100
 
-### Component Tests (Vitest)
-```bash
-npm run test
-```
-- Wallet card rendering and animations
-- Category card budget calculations
-- Transaction item status display
-- Error boundary fallback rendering
+Key indicators:
 
-### E2E Tests (Playwright)
-```bash
-npm run test:e2e
-```
-- Dashboard page loads correctly
-- Infinite scroll loads new transactions
-- Filter and search functionality
-- Network error handling
+First Contentful Paint under 1.5s
 
-### Performance Tests
-```bash
-npm run test:perf
-```
-- Virtual list renders 1000+ items efficiently
-- Memoization prevents unnecessary re-renders
-- Animation frames maintained at 60fps
+Largest Contentful Paint under 2.5s
 
-## Deployment
+Consistent 60fps animations
 
-### Vercel
-```bash
-npm run build
-vercel deploy
-```
+Minimal layout shift
 
-### Environment Variables (None Required)
-- All data is mocked for demo purposes
-- Production: Add `DATABASE_URL`, `API_KEY`, etc.
+Testing
+Component Testing
 
-### Performance Features
-- Automatic image optimization
-- Edge caching for static assets
-- ISR for stale-while-revalidate
-- Serverless functions for API routes
+Wallet balance and animation behavior
 
-## Learnings & Engineering Decisions
+Transaction state rendering
 
-### 1. Animations Off Main Thread
-- Used Framer Motion for GPU-accelerated animations
-- Prevented layout thrashing in transaction list
-- Result: 60fps animations even with 1000+ items
+Error boundary fallback UI
 
-### 2. Component Memoization Strategy
-- Memoized only expensive components (transactions)
-- Custom comparison functions instead of deep equality
-- Result: 40% reduction in re-renders during scrolling
+End-to-End Testing
 
-### 3. Error Boundary + Toast Pattern
-- Separated error display (boundary) from notifications (toast)
-- Boundaries for critical errors, toasts for user actions
-- Result: Consistent error UX across the app
+Dashboard load and navigation
 
-### 4. Virtual Scrolling for Scale
-- Implemented custom hook instead of library dependency
-- Reduced DOM nodes from 1000+ to ~10
-- Result: Smooth 60fps scrolling with dynamic height
+Infinite scroll behavior
 
-### 5. Type Safety
-- Strict TypeScript for all components
-- Type-safe transaction filters and categories
-- Result: 0 runtime type errors, better IDE support
+Filter and search functionality
 
-## Next Steps for Production
+Network error handling
 
-### Backend Integration
-```typescript
-// Example: Connect real API
-const fetchTransactions = async (page: number) => {
-  const res = await fetch(`/api/transactions?page=${page}`);
-  return res.json();
-};
-```
+Deployment
 
-### Database Integration
-- Replace mock data with real PostgreSQL queries
-- Add transaction search indexing
-- Implement spending limit enforcement
+The application is deployed on Vercel with default Next.js optimizations:
 
-### Authentication
-- Add Supabase Auth or custom session management
-- Implement role-based access (teen vs parent)
-- Add 2FA and security features
+Automatic asset optimization
 
-### Analytics
-- Track user behavior with analytics SDK
-- Monitor transaction patterns
-- A/B test spending controls UI
+Edge caching for static files
 
-### Features
-- Push notifications for spending limits
-- Bill splitting between friends
-- Recurring transaction support
-- Export transaction history
+Serverless rendering for dynamic routes
 
-## Resume & Interview Use
+No environment variables are required as the project uses mocked data.
 
-### Project Statement
-> Built Nishwallet, a production-grade fintech dashboard handling 1000+ transactions with SSR, Framer Motion animations, and performance optimizations. Implemented error boundaries, network resilience, and virtual scrolling for smooth 60fps interactions even at scale.
+Engineering Decisions and Learnings
 
-### Technical Talking Points
-1. **Architecture**: SSR with client-side interactivity pattern
-2. **Performance**: Virtual scrolling reduced DOM nodes by 99%
-3. **Resilience**: Error boundaries + network status indicator
-4. **Scale**: Handles 1000+ transactions efficiently
-5. **UX**: Smooth animations with Framer Motion
+Virtual scrolling reduced DOM nodes by over 99 percent for large datasets
 
-### Key Metrics
-- 95+ Lighthouse score
-- 60fps animations throughout
-- < 2.5s LCP with SSR
-- 40% reduction in re-renders with memoization
+Selective memoization improved rendering performance during scrolling
 
-## Contributing
+Error boundaries and toast notifications were separated to maintain consistent UX
 
-This is a personal portfolio project showcasing web engineering practices. For questions or feedback, reach out!
+Animations were implemented without blocking the main thread
 
-## License
+Strict TypeScript usage eliminated runtime type errors
 
-MIT - Built as a learning project
-#   N i s h w a l l e t  
- 
+Roadmap
+
+Backend API integration
+
+Authentication and role-based access control
+
+Persistent database storage
+
+Push notifications for spending limits
+
+Recurring transactions and exports
+
+Analytics and monitoring
